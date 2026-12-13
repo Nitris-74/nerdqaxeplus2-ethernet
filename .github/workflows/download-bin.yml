@@ -1,0 +1,30 @@
+name: Download 480x320 OC Firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:v5.3.2
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build NerdQAxe++ 480x320
+        run: |
+          idf.py set-target esp32s3
+          idf.py -DBOARD=NERDQAXEPLUS2 -DBIGSCREEN=1 build
+
+      - name: Package Firmware Bins
+        uses: actions/upload-artifact@v4
+        with:
+          name: nerdqaxeplus2-480x320-900mhz
+          path: |
+            build/esp-miner.bin
+            build/www.bin
