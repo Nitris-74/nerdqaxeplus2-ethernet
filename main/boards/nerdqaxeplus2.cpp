@@ -38,9 +38,9 @@ NerdQaxePlus2::NerdQaxePlus2() : NerdQaxePlus() {
     m_asicVoltages = {1120, 1130, 1140, 1150, 1160, 1170, 1180, 1190, 1200};
     m_defaultAsicFrequency = m_asicFrequency = 600;
     m_defaultAsicVoltageMillis = m_asicVoltageMillis = 1150; // default voltage
-    m_absMaxAsicFrequency = 800;
-    m_absMaxAsicVoltageMillis = 1400;
-    m_initVoltageMillis = 1200;
+    m_absMaxAsicFrequency = 900;
+    m_absMaxAsicVoltageMillis = 1500;
+    m_initVoltageMillis = 1300;
 
     m_pidSettings[0].targetTemp = 55;
     m_pidSettings[0].p = 600;  //  6.00
